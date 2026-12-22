@@ -51,6 +51,9 @@ const next = projects[(index + 1) % projects.length]!;
             <dd>{project.status}</dd>
           </div>
         </dl>
+        {project.links.length > 0 && (
+          <a class="arrow-link evidence-link" href="#s-links">Ver código e referências</a>
+        )}
       </div>
     </header>
 
@@ -261,6 +264,10 @@ const next = projects[(index + 1) % projects.length]!;
     border: 1px solid var(--line-2);
     border-radius: var(--radius);
     background: var(--surface);
+  }
+
+  .evidence-link {
+    min-height: 44px;
   }
 
   .sheet div {

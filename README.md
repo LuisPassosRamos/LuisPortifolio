@@ -128,7 +128,7 @@ Para tornar isso o padrão, altere `site` e `base` em `astro.config.mjs`.
 
 ## Limitações conhecidas
 
-- Os cases do Olympus 3D e do gerador de provas usam diagramas com dados fictícios, não capturas dos sistemas.
+- Os cases do Olympus 3D e do Prova Pronta usam diagramas com dados fictícios, não capturas dos sistemas.
 - O case do LogicGates ainda não tem imagens do jogo.
 - Não há imagem de compartilhamento (`og:image`), currículo para download, e-mail nem formulário.
 - O circuito do hero é decorativo para leitores de tela; a demo de portas lógicas é o equivalente acessível.
