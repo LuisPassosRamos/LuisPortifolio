@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { capabilities, experience, profile } from '../src/data/profile';
-import { featuredProjects, projects } from '../src/data/projects';
+import { featuredProjects, getProject, projects } from '../src/data/projects';
 
 const slugs = projects.map((project) => project.slug);
 
@@ -10,15 +10,21 @@ describe('dados do portfólio', () => {
     for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 
-  it('a curadoria fica entre três e cinco projetos, com dois destaques', () => {
+  it('a curadoria fica entre três e seis projetos, com dois destaques', () => {
     expect(projects.length).toBeGreaterThanOrEqual(3);
-    expect(projects.length).toBeLessThanOrEqual(5);
+    expect(projects.length).toBeLessThanOrEqual(6);
     expect(featuredProjects).toHaveLength(2);
     for (const project of featuredProjects) expect(project.facts?.length).toBeGreaterThan(0);
   });
 
-  it('o projeto indicado no hero existe', () => {
-    expect(slugs).toContain(profile.startWith);
+  it('prioriza a prova pública em Python e mantém projetos internos sem links', () => {
+    const exams = getProject('gerador-de-provas');
+    expect(featuredProjects[0]).toBe(exams);
+    expect(exams.links[0]?.href).toMatch(/^https:\/\/github\.com\/LuisPassosRamos\/testMaker\/tree\/[a-f0-9]{40}\/backend\/tests$/);
+    expect(getProject('olympus-3d').links).toEqual([]);
+    const volitt = getProject('volitt');
+    expect(volitt.links).toEqual([]);
+    expect(volitt.kind).toBe('Em desenvolvimento');
   });
 
   it('todo case tem o mínimo para ser lido', () => {

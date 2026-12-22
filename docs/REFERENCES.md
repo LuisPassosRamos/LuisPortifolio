@@ -1,6 +1,6 @@
 # Referências
 
-Consultadas em 16/11/2026. **Observação** é o que está na página. **Inferência** é a leitura feita para este projeto. Nenhuma das referências comprova, por si, resultado em entrevistas ou vendas.
+Pesquisa inicial em 16/11/2026; revisão complementar em 21/12/2026. **Observação** é o que está na página. **Inferência** é a leitura feita para este projeto. Nenhuma das referências comprova, por si, resultado em entrevistas ou vendas.
 
 ## Portfólios
 
@@ -30,6 +30,26 @@ Consultadas em 16/11/2026. **Observação** é o que está na página. **Inferê
 - Inferência: a curadoria de cinco projetos e o formato de case guiado seguem o princípio. A aplicabilidade ao mercado brasileiro é suposição.
 - Não verificado: o conteúdo do e-book em si não foi lido.
 
+## Revisão de dezembro de 2026
+
+- [GitHub Docs](https://docs.github.com/en/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume): destaque para trabalho que comprova a habilidade de interesse, com um caminho curto até código e testes.
+- [Nielsen Norman Group](https://www.nngroup.com/articles/ux-design-portfolios/): separar contribuição pessoal, decisões e limites de cada caso, mesmo fora do design.
+- [GOV.UK](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/tone-of-voice/clear-structure/): colocar a informação mais útil primeiro, com títulos claros e texto curto.
+- [W3C](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/): manter navegação por teclado, foco visível e áreas de toque ao ajustar as chamadas para ação.
+- [Rocketseat](https://www.rocketseat.com.br/blog/artigos/post/como-construir-um-portifolio-estrategico): apresentar projetos alinhados ao tipo de vaga, em vez de listar todas as tecnologias.
+
+Vídeos selecionados: visualizações aproximadas, consultadas na pesquisa de dezembro. Foram encontrados comentários positivos em todos os cinco; isso não é prova de contratação.
+
+| Vídeo | Visualizações | O que aproveitamos |
+| --- | ---: | --- |
+| [DevMedia: revisão de portfólios](https://www.youtube.com/watch?v=vET-5YkY9no) | 113 mil | Priorizar leitura rápida e o acesso aos trabalhos reais. |
+| [Traversy Media: portfólio de desenvolvedor](https://www.youtube.com/watch?v=nrWGr2OvBD4) | 205 mil | Mostrar os projetos mais alinhados ao perfil pretendido primeiro. |
+| [ForrestKnight: portfólio de desenvolvedor](https://www.youtube.com/watch?v=ncpG-9jKBEo) | 353 mil | Associar competências a código, demonstração ou outra evidência pública. |
+| [Alex The Analyst: case de SQL](https://www.youtube.com/watch?v=qfyynHBFOsM) | 2,56 milhões | Explicar o método e as decisões, não só o resultado final. |
+| [Alex The Analyst: site de portfólio](https://www.youtube.com/watch?v=ocdwh0KYeUs) | 875 mil | Publicar em um endereço estável e testar os links pelos quais se chega ao trabalho. |
+
+Resultado: Prova Pronta é o primeiro projeto e tem acesso direto ao repositório público; Olympus preserva o diagrama fictício; Volitt entra no índice como trabalho em andamento; a demo interativa permanece no case de LogicGates. Os demais projetos ficam na lista, sem competir com os destaques.
+
 ## Documentação técnica
 
 | Tema | Fonte | Uso no projeto |
@@ -51,7 +71,7 @@ As versões das ações foram lidas das tags publicadas em 16/11/2026. O workflo
 
 ## Materiais do autor
 
-- `LuisPassosRamos/olympus3d` (privado, lido localmente): README, plano de melhorias, código e testes.
+- Olympus 3D: apenas o estudo de caso público e seus diagramas fictícios nesta atualização.
 - `LuisPassosRamos/LogicGatesMod` (público): README, `docs/architecture.md`, `docs/validation.md`, `docs/teaching.md`, `docs/roadmap/classroom.md`, código e testes.
 - `LuisPassosRamos/tcc2026` (público, fork do template do curso): capítulo de introdução.
 - `LuisPassosRamos/IoT-Management-System` e `LuisPassosRamos/TrabalhoFinalSD` (públicos): README, código e histórico.

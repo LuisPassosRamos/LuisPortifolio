@@ -5,12 +5,10 @@ export const profile = {
   fullName: 'Luis Guilherme Passos Ramos',
   role: 'Desenvolvedor Full Stack',
   location: 'Santo Antônio de Jesus, Bahia',
-  headline: 'Aplicações web, automações e IA aplicada a problemas reais.',
-  lead: 'Sou desenvolvedor Full Stack e estudante de Análise e Desenvolvimento de Sistemas no IFBA. Trabalho com TypeScript, React, Next.js e Python para conectar interfaces, APIs, dados e automações. Na Olympus 3D, empresa da qual sou sócio, desenvolvo o sistema de gestão e integro IA às tarefas de organização e edição de conteúdo.',
+  headline: 'Desenvolvo sistemas web e automatizo tarefas do dia a dia.',
+  lead: 'Estudo Análise e Desenvolvimento de Sistemas no IFBA, na Bahia. Uso Python para automatizar a montagem de provas e TypeScript para desenvolver o sistema de gestão da Olympus 3D. Também faço experimentos com agentes de IA no Volitt.',
   description:
-    'Portfólio de Luis Ramos, desenvolvedor Full Stack: aplicações web com TypeScript, React e Next.js, Python, automações e IA aplicada. Cases da Olympus 3D, LogicGates e projetos acadêmicos.',
-  /** Slug do projeto indicado como ponto de partida. */
-  startWith: 'olympus-3d',
+    'Portfólio de Luis Ramos, desenvolvedor Full Stack: aplicações web com TypeScript, React e Next.js, Python, automações e IA aplicada. Projetos: Prova Pronta, Olympus 3D, Volitt e LogicGates.',
   links: {
     github: 'https://github.com/LuisPassosRamos',
     linkedin: 'https://www.linkedin.com/in/luis-guilherme-passos-ramos/',
@@ -69,9 +67,9 @@ export const capabilities: Capability[] = [
   },
   {
     title: 'Comunicação entre sistemas',
-    text: 'APIs REST, tempo real e troca de mensagens entre processos.',
+    text: 'APIs REST e troca de mensagens entre processos.',
     evidence: [
-      { project: 'iot-management-system', note: 'REST, JWT e WebSocket' },
+      { project: 'iot-management-system', note: 'API REST, autenticação JWT e auditoria' },
       { project: 'sisd', note: 'sockets TCP, gRPC e multicast UDP' },
     ],
   },
@@ -79,7 +77,7 @@ export const capabilities: Capability[] = [
     title: 'Automação e IA aplicada',
     text: 'Etapas repetitivas viram fluxo automático. IA entra onde ajuda, com alternativa quando não está disponível.',
     evidence: [
-      { project: 'gerador-de-provas', note: 'prova montada a partir de texto sem formatação' },
+      { project: 'gerador-de-provas', note: 'pipeline em Python com validação das sugestões de IA' },
       { project: 'olympus-3d', note: 'Gemini opcional, com organizador por regras' },
     ],
   },

@@ -340,6 +340,13 @@ html.js[data-motion='on'] .reveal.is-in {
   transform: none;
 }
 
+/* O teclado não precisa esperar a animação para mostrar o link em foco. */
+html.js[data-motion='on'] .reveal:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 /* Transição entre páginas feita pelo navegador */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {

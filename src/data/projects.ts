@@ -7,6 +7,47 @@ import type { Project } from './types';
  */
 export const projects: Project[] = [
   {
+    slug: 'gerador-de-provas',
+    title: 'Prova Pronta',
+    subtitle: 'Automação de formatação de avaliações escolares',
+    kind: 'Python e automação',
+    featured: true,
+    summary: 'Ferramenta que recebe avaliações em Word, PDF ou foto e gera Word e PDF no padrão da escola, depois de uma conferência. Nasceu de uma tarefa repetitiva do meu estágio.',
+    role: 'Autor da ferramenta',
+    period: '2026',
+    status: 'Código público; documentos escolares não publicados',
+    facts: ['API Python com FastAPI e testes automatizados', 'Conferência com o original e OCR para digitalizações', 'A IA sugere classificações; o código valida antes de aplicar'],
+    stack: [
+      { name: 'Python e FastAPI', use: 'API de processamento e pipeline de formatação' },
+      { name: 'python-docx e LibreOffice', use: 'montagem do Word e conversão em PDF' },
+      { name: 'Tesseract (OCR)', use: 'extração de texto de digitalizações e fotos' },
+      { name: 'React e TypeScript', use: 'interface para conferir conteúdo lado a lado com o original' },
+      { name: 'pytest', use: 'testes das regras de formatação e validação' },
+    ],
+    context: [
+      'Cada professor escreve sua avaliação de um jeito. Antes de imprimir, o material precisa ganhar cabeçalho, campos de identificação e uma formatação comum, sem trocar a ordem das questões nem perder alternativas.',
+      'Transformei essa etapa manual em um fluxo separado em leitura, identificação da estrutura e montagem do documento final.',
+    ],
+    contribution: [
+      'Desenvolvi o fluxo que recebe o documento, separa seus elementos e aplica o modelo da escola.',
+      'Usei testes para conferir a saída e preservei um caminho por regras para quando a IA não está disponível ou não retorna uma sugestão válida.',
+    ],
+    solution: [
+      { title: 'Ler o arquivo', text: 'O pipeline lê DOCX, PDF ou foto e usa OCR quando precisa extrair texto de imagem.' },
+      { title: 'Identificar a estrutura', text: 'Separa enunciados, alternativas e figuras; o professor pode revisar os trechos duvidosos lado a lado com o arquivo original.' },
+      { title: 'Montar a prova', text: 'Gera um Word editável e um PDF para conferência antes da impressão.' },
+    ],
+    decision: {
+      title: 'A sugestão da IA não é a saída final',
+      text: ['O modelo pode ajudar a classificar trechos. A aplicação valida as sugestões por regras; se não forem utilizáveis, segue pelo fluxo determinístico. Assim, dá para testar a formatação sem depender de uma chamada ao modelo.'],
+    },
+    state: 'Projeto com código e testes públicos.',
+    limits: ['O portfólio não divulga documentos reais, dados de estudantes nem acesso à ferramenta interna.', 'O OCR de fotos e fórmulas pode precisar de revisão humana.', 'Não há medição publicada de tempo economizado.'],
+    links: [{ label: 'Testes em Python no GitHub', href: 'https://github.com/LuisPassosRamos/testMaker/tree/3f4caeb375032f05e30016d76387bcfd652249d1/backend/tests' }],
+    visual: 'exam-flow',
+    visualCaption: 'Exemplo ilustrado com escola e questões fictícias.',
+  },
+  {
     slug: 'olympus-3d',
     title: 'Olympus 3D',
     subtitle: 'Sistema de gestão e caixa',
@@ -98,16 +139,16 @@ export const projects: Project[] = [
     title: 'LogicGates',
     subtitle: 'Mod de Hytale para ensinar portas lógicas',
     kind: 'TCC em desenvolvimento',
-    featured: true,
+    featured: false,
     summary:
       'Mod que leva alavancas, cabos, lâmpadas e portas lógicas para dentro do Hytale, para que estudantes montem circuitos e vejam no jogo a relação entre entradas e saídas.',
     role: 'Autor do mod e do trabalho de conclusão de curso',
     period: '2026',
-    status: 'Mod na versão 1.3.3; pesquisa em andamento',
+    status: 'Mod 1.4.0-rc.21; pesquisa em andamento',
     facts: [
       'Sete portas lógicas, alavanca, cabo, lâmpada e bancada de fabricação',
       '751 testes JUnit na rodada registrada em 23/10/2026',
-      'Turmas e atividades (Classroom) estão planejadas e ainda não foram implementadas',
+      'Classroom: turmas, atividades e entregas; validação em andamento',
     ],
     stack: [
       { name: 'Java (JDK 25)', use: 'plugin de servidor e avaliador de circuitos' },
@@ -119,10 +160,10 @@ export const projects: Project[] = [
     ],
     context: [
       'Portas lógicas costumam ser apresentadas com símbolos e tabelas. O TCC investiga o que acontece quando estudantes do ensino médio montam e analisam circuitos dentro de um jogo, prevendo e explicando o comportamento que observam.',
-      'O recorte didático usa AND, OR e XOR com duas entradas e NOT com uma, em circuitos sem realimentação. O mod vai além desse recorte e é a base técnica da pesquisa.',
+      'O piloto didático planejado usa as portas E e OU para trabalhar tabelas-verdade. A verificação técnica do mod inclui outros tipos de portas e não equivale à aplicação com estudantes.',
     ],
     users:
-      'O público previsto são estudantes do ensino médio do IFBA, em uma aplicação exploratória com um ou dois participantes. Essa aplicação ainda não aconteceu.',
+      'O público previsto são estudantes do ensino médio do IFBA, em uma aplicação exploratória. Essa aplicação ainda não aconteceu.',
     contribution: [
       'Projetei as regras dos componentes: orientação pelo olhar do jogador, entradas opcionais, conexões compatíveis e comportamento em ciclos.',
       'Implementei o avaliador de circuitos, os componentes do jogo, os comandos de ajuda e inspeção e as traduções em português e inglês.',
@@ -148,6 +189,10 @@ export const projects: Project[] = [
         title: 'Fabricação',
         text: 'Uma bancada própria integra as peças ao sistema de fabricação do jogo.',
       },
+      {
+        title: 'Classroom',
+        text: 'O professor publica atividades, acompanha as entregas e devolve a correção. O sistema oferece apoio à conferência dos circuitos, sem atribuir a nota.',
+      },
     ],
     decision: {
       title: 'Um avaliador que não conhece o jogo',
@@ -158,52 +203,67 @@ export const projects: Project[] = [
     },
     results: [
       'Rodada local de 23/10/2026, registrada no repositório: 751 testes JUnit, 28 testes das ferramentas em Python e 64 grupos de verificação em servidor real.',
-      'Teste manual com dois jogadores e fabricação em jogo aprovados na mesma data. Não é um teste de carga com uma turma.',
+      'A rodada multiplayer da rc.12 confirmou o fluxo básico de atividades, entregas e notas. Os critérios e a verificação assistida da candidata atual ainda aguardam aceite de interação.',
     ],
     state:
-      'Etapa de circuitos concluída na versão 1.3.3. A aplicação com estudantes e a análise dos resultados fazem parte do TCC e ainda não foram realizadas.',
+      'O mod inclui os circuitos e o módulo Classroom para turmas, atividades e entregas. O piloto com estudantes e a análise dos resultados ainda não foram realizados.',
     limits: [
-      'Classroom, a interface de turmas, atividades e entregas, existe como proposta documentada. Não há código dessa parte.',
+      'A verificação técnica do Classroom não substitui o piloto com estudantes. A nota continua a cargo do professor.',
       'As conexões são apenas horizontais. Ligações entre alturas diferentes estão no planejamento.',
       'Não há evidência de aprendizagem antes da aplicação com estudantes.',
       'Ainda sem imagens do jogo neste case. Os ícones mostrados são os dos itens do mod.',
     ],
     links: [
       { label: 'Código do mod no GitHub', href: 'https://github.com/LuisPassosRamos/LogicGatesMod' },
+      { label: 'Registro técnico de validação no GitHub', href: 'https://github.com/LuisPassosRamos/LogicGatesMod/blob/main/docs/validation.md' },
       { label: 'Texto do TCC no GitHub (em andamento)', href: 'https://github.com/LuisPassosRamos/tcc2026' },
     ],
     visual: 'logic-demo',
     visualCaption: 'Demonstração web inspirada no mod. Não executa o código do jogo.',
   },
   {
-    slug: 'gerador-de-provas',
-    title: 'Gerador de provas',
-    subtitle: 'Automação para a rotina de uma escola',
-    kind: 'Automação no estágio',
+    slug: 'volitt',
+    title: 'Volitt',
+    subtitle: 'Colaboração entre agentes de IA no desktop',
+    kind: 'Em desenvolvimento',
     featured: false,
-    summary:
-      'Automação que recebe questões sem formatação e devolve a prova montada no padrão da escola, com o cabeçalho institucional.',
-    role: 'Estagiário de TI',
-    period: 'Desde 2024',
-    status: 'Ferramenta interna',
-    stack: [],
-    context: [
-      'No estágio de TI da Escola Madre Maria do Rosário de Almeida II cuido de manutenção de equipamentos, rede e automações.',
-      'As questões de uma prova chegam como texto corrido. O documento final precisa sair no modelo da escola, com cabeçalho e campos de identificação. A automação faz essa montagem.',
+    summary: 'Aplicativo de desktop para usar mais de um agente de IA na mesma tarefa e comparar suas contribuições antes de decidir o próximo passo.',
+    role: 'Colaborador no projeto',
+    period: '2026',
+    status: 'Protótipo em desenvolvimento',
+    stack: [
+      { name: 'Electron', use: 'aplicativo de desktop' },
+      { name: 'TypeScript', use: 'interface e fluxos de trabalho' },
     ],
-    contribution: ['Identifiquei a etapa repetitiva e criei a automação que monta a prova.'],
+    context: ['Quando um agente implementa uma mudança e outro revisa, as conversas costumam ficar separadas. O Volitt explora como reunir essas contribuições sem perder de vista quem fez o quê.'],
+    contribution: ['Participo do desenvolvimento e da validação dos fluxos, com foco em como separar implementação e revisão.'],
     solution: [
-      { title: 'Entrada', text: 'O texto das questões, do jeito que foi escrito.' },
-      { title: 'Saída', text: 'O documento da prova com o cabeçalho da escola e as questões organizadas.' },
+      { title: 'Papéis separados', text: 'Uma tarefa pode ter um agente para propor a solução e outro para dar uma segunda opinião.' },
+      { title: 'Comparação', text: 'As contribuições ficam no mesmo fluxo, para que seja possível decidir o que aproveitar.' },
     ],
-    state: 'Ferramenta de uso interno da escola.',
-    limits: [
-      'Por envolver documentos internos, a ilustração usa uma escola e questões fictícias.',
-      'Não há medição de tempo economizado.',
-    ],
+    decision: {
+      title: 'Mais de um agente só quando faz sentido',
+      text: ['A pergunta do projeto é em que tarefas uma revisão independente compensa o tempo e o custo extras.'],
+    },
+    state: 'Em desenvolvimento. Este é um relato do projeto, não uma versão pública.',
+    limits: ['Ainda não apresento resultados medidos de qualidade, tempo ou custo.', 'Código, acessos e dados de teste não são disponibilizados neste portfólio.'],
     links: [],
-    visual: 'exam-flow',
-    visualCaption: 'Ilustração com escola e questões fictícias.',
+    visual: 'system',
+    visualCaption: 'Diagrama conceitual do fluxo. Não é uma captura do aplicativo.',
+    diagram: {
+      nodes: [
+        { id: 'tarefa', title: 'Tarefa', detail: 'Objetivo e contexto' },
+        { id: 'execucao', title: 'Execução', detail: 'Primeira proposta' },
+        { id: 'revisao', title: 'Revisão', detail: 'Segunda opinião' },
+        { id: 'decisao', title: 'Decisão', detail: 'Comparar contribuições' },
+      ],
+      links: [
+        { from: 'tarefa', to: 'execucao', label: 'Implementar' },
+        { from: 'tarefa', to: 'revisao', label: 'Revisar' },
+        { from: 'execucao', to: 'decisao', label: 'Proposta' },
+        { from: 'revisao', to: 'decisao', label: 'Parecer' },
+      ],
+    },
   },
   {
     slug: 'iot-management-system',
@@ -220,7 +280,6 @@ export const projects: Project[] = [
       { name: 'FastAPI e Pydantic', use: 'API e validação dos dados' },
       { name: 'SQLAlchemy 2 e SQLite', use: 'modelos e persistência' },
       { name: 'JWT e bcrypt', use: 'autenticação e perfis de administrador e usuário' },
-      { name: 'WebSocket', use: 'atualização das telas em tempo real' },
       { name: 'Bootstrap 5 e Chart.js', use: 'interface web sem framework' },
       { name: 'Python e httpx', use: 'simulador de dispositivos' },
       { name: 'pytest', use: 'testes da API e dos serviços' },
@@ -230,8 +289,6 @@ export const projects: Project[] = [
       'Trabalho de curso sobre gestão de recursos com apoio de IoT. O desafio era ligar três partes independentes: uma API com regras de reserva, uma interface web e dispositivos que executam comandos.',
     ],
     contribution: ['Desenvolvi a API, a interface e o simulador de dispositivos.'],
-    attribution:
-      'O histórico tem 39 commits: 34 meus e 5 gerados por um agente automatizado de código.',
     solution: [
       {
         title: 'Reservas',
@@ -240,10 +297,6 @@ export const projects: Project[] = [
       {
         title: 'Fila de comandos',
         text: 'Travar e destravar viram comandos em uma fila. O simulador consome um por vez e informa o resultado.',
-      },
-      {
-        title: 'Tempo real',
-        text: 'Mudanças em recursos, reservas e dispositivos chegam às telas por WebSocket.',
       },
       { title: 'Auditoria', text: 'Cada ação fica registrada e pode ser exportada em CSV ou PDF.' },
     ],
@@ -254,11 +307,13 @@ export const projects: Project[] = [
         'Com isso o dispositivo pode ficar fora do ar sem que o comando se perca, e o mesmo desenho serviria a um equipamento real com conexão instável.',
       ],
     },
-    results: ['14 testes automatizados da API e dos serviços.'],
+    results: ['Testes automatizados exercitam reservas, permissões, fila de comandos e relatórios de dispositivo.'],
     state: 'Entregue como trabalho acadêmico. Sem evolução prevista.',
     limits: [
       'Os dispositivos são simulados. Não houve integração com hardware.',
-      'Banco local e credenciais de exemplo: não é uma implantação de produção.',
+      'A demonstração roda localmente em HTTP; não é uma implantação de produção.',
+      'A fila marca o comando como consumido quando o dispositivo o retira. A execução ainda não tem confirmação separada.',
+      'A demonstração usa banco local e credenciais de exemplo.',
     ],
     links: [
       { label: 'Código no GitHub', href: 'https://github.com/LuisPassosRamos/IoT-Management-System' },
@@ -274,7 +329,6 @@ export const projects: Project[] = [
       ],
       links: [
         { from: 'web', to: 'api', label: 'HTTP com JWT' },
-        { from: 'api', to: 'web', label: 'WebSocket: eventos em tempo real' },
         { from: 'api', to: 'db', label: 'reservas, fila de comandos e auditoria' },
         { from: 'sim', to: 'api', label: 'busca comandos e envia leituras' },
       ],
@@ -322,12 +376,12 @@ export const projects: Project[] = [
         title: 'Recuperação',
         text: 'Sensores e cliente salvam checkpoints com o relógio de Lamport e voltam ao último estado ao reiniciar.',
       },
-      { title: 'Alertas', text: 'Alertas climáticos chegam a todos os nós por multicast UDP.' },
+      { title: 'Alertas', text: 'Um módulo separado emite alertas climáticos por UDP multicast para os participantes inscritos no grupo.' },
     ],
     decision: {
       title: 'Um protocolo para cada tipo de conversa',
       text: [
-        'Leituras contínuas usam TCP, que entrega em ordem. O controle entre nós, como heartbeat e eleição, usa gRPC com contrato definido em arquivos .proto.',
+        'Leituras, marcadores de snapshot e token usam TCP. Heartbeat e eleição usam gRPC com contratos definidos em arquivos .proto.',
         'Alertas precisam chegar a todos de uma vez e usam multicast UDP. A réplica recebe logs e checkpoints por HTTP.',
       ],
     },
@@ -335,7 +389,7 @@ export const projects: Project[] = [
     limits: [
       'Tudo roda em contêineres na mesma máquina. Não foi testado em rede real.',
       'A autenticação com RSA é básica e serve apenas à demonstração.',
-      'O repositório não tem testes automatizados.',
+      'Os testes automatizados cobrem o serviço de réplica HTTP. A comunicação, a eleição e a recuperação entre os nós são exercitadas na execução com Docker.',
     ],
     links: [{ label: 'Código no GitHub', href: 'https://github.com/LuisPassosRamos/TrabalhoFinalSD' }],
     visual: 'system',
@@ -350,7 +404,7 @@ export const projects: Project[] = [
       links: [
         { from: 'sensor', to: 'client', label: 'TCP: leituras' },
         { from: 'sensor', to: 'monitor', label: 'gRPC: heartbeat' },
-        { from: 'sensor', to: 'sensor', label: 'gRPC: eleição Bully e token' },
+        { from: 'sensor', to: 'sensor', label: 'gRPC: eleição Bully · TCP: token' },
         { from: 'sensor', to: 'cloud', label: 'HTTP: logs e checkpoints' },
         { from: 'client', to: 'cloud', label: 'HTTP: logs e checkpoints' },
       ],

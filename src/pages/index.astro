@@ -1,15 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroCircuit from '../components/HeroCircuit.astro';
-import LogicDemo from '../components/LogicDemo.astro';
+import ExamFlow from '../components/visuals/ExamFlow.astro';
 import OlympusFlow from '../components/visuals/OlympusFlow.astro';
 import { about, capabilities, experience, profile } from '../data/profile';
 import { featuredProjects, getProject, otherProjects } from '../data/projects';
 import { projectUrl } from '../lib/paths';
 
-const first = getProject(profile.startWith);
-const olympus = getProject('olympus-3d');
-const logicgates = getProject('logicgates');
+
 ---
 
 <Base>
@@ -20,7 +18,7 @@ const logicgates = getProject('logicgates');
         <h1>{profile.headline}</h1>
         <p class="lead">{profile.lead}</p>
         <div class="hero-actions">
-          <a class="btn btn--primary" href={projectUrl(first.slug)}>Comece pelo {first.title}</a>
+          <a class="btn btn--primary" href="#projetos">Ver projetos</a>
           <a class="btn btn--ghost" href={profile.links.github} rel="me noopener">GitHub</a>
           <a class="btn btn--ghost" href={profile.links.linkedin} rel="me noopener">LinkedIn</a>
         </div>
@@ -36,55 +34,40 @@ const logicgates = getProject('logicgates');
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Projetos</p>
-        <h2 id="projetos-titulo">Cinco trabalhos, cada um com uma prova diferente</h2>
-        <p>
-          Um sistema em uso, um mod que é meu TCC, uma automação do estágio e dois trabalhos da
-          graduação. Cada case diz o que resolve, o que eu fiz e onde estão os limites.
-        </p>
+        <h2 id="projetos-titulo">Trabalhos selecionados</h2>
+        <p>O problema de partida, a minha contribuição e o que dá para conferir.</p>
       </div>
 
-      <article class="feature reveal" aria-labelledby="feat-olympus">
-        <div class="feature-copy">
-          <p class="tag tag--olympus">{olympus.kind}</p>
-          <h3 id="feat-olympus">
-            <a href={projectUrl(olympus.slug)}>{olympus.title}</a>
-            <span>{olympus.subtitle}</span>
-          </h3>
-          <p>{olympus.summary}</p>
-          <ul class="facts">
-            {olympus.facts?.map((fact) => <li>{fact}</li>)}
-          </ul>
-          <a class="arrow-link" href={projectUrl(olympus.slug)} aria-label={`Ler o case ${olympus.title}`}>
-            Ler o case
-          </a>
-        </div>
-        <figure class="feature-visual panel">
-          <OlympusFlow />
-          <figcaption class="panel-caption">{olympus.visualCaption}</figcaption>
-        </figure>
-      </article>
+      {
+        featuredProjects.map((project, index) => (
+          <article class:list={['feature', 'reveal', { 'feature--flip': index % 2 === 1 }]} aria-labelledby={`feat-${project.slug}`}>
+            <div class="feature-copy">
+              <p class:list={['tag', { 'tag--olympus': project.slug === 'olympus-3d' }]}>{project.kind}</p>
+              <h3 id={`feat-${project.slug}`}>
+                <a href={projectUrl(project.slug)}>{project.title}</a>
+                <span>{project.subtitle}</span>
+              </h3>
+              <p>{project.summary}</p>
+              <ul class="facts">{project.facts?.map((fact) => <li>{fact}</li>)}</ul>
+              <div class="feature-actions">
+                <a class="arrow-link" href={projectUrl(project.slug)} aria-label={`Ler o case ${project.title}`}>
+                  Ler o case
+                </a>
+                {project.visual === 'exam-flow' && project.links.map((link) => (
+                  <a class="feature-source" href={link.href}>{link.label}</a>
+                ))}
+              </div>
+            </div>
+            <figure class="feature-visual panel">
+              {project.visual === 'exam-flow' && <ExamFlow />}
+              {project.visual === 'olympus-flow' && <OlympusFlow />}
+              <figcaption class="panel-caption">{project.visualCaption}</figcaption>
+            </figure>
+          </article>
+        ))
+      }
 
-      <article class="feature feature--flip reveal" aria-labelledby="feat-logic">
-        <div class="feature-copy">
-          <p class="tag">{logicgates.kind}</p>
-          <h3 id="feat-logic">
-            <a href={projectUrl(logicgates.slug)}>{logicgates.title}</a>
-            <span>{logicgates.subtitle}</span>
-          </h3>
-          <p>{logicgates.summary}</p>
-          <ul class="facts">
-            {logicgates.facts?.map((fact) => <li>{fact}</li>)}
-          </ul>
-          <a class="arrow-link" href={projectUrl(logicgates.slug)} aria-label={`Ler o case ${logicgates.title}`}>
-            Ler o case
-          </a>
-        </div>
-        <figure class="feature-visual panel">
-          <LogicDemo id="home-demo" headingLevel="h4" />
-          <figcaption class="panel-caption">{logicgates.visualCaption}</figcaption>
-        </figure>
-      </article>
-
+      <h3 class="archive-heading">Mais projetos</h3>
       <ol class="rows">
         {
           otherProjects.map((project, index) => (
@@ -308,6 +291,26 @@ const logicgates = getProject('logicgates');
 
   .feature-visual {
     min-width: 0;
+  }
+
+  .feature-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    align-items: center;
+  }
+
+  .feature-source {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--text-2);
+    text-underline-offset: 0.2em;
+  }
+
+  .archive-heading {
+    margin-block: 20px 14px;
+    font-size: 1.4rem;
   }
 
   /* Linhas de ficha técnica */
